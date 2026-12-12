@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LongTail Sentinel — Solana long-tail monitor</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">🛡️</div>
+    <div>
+      <h1 data-i18n="title">LongTail Sentinel</h1>
+      <p data-i18n="subtitle">Solana long-tail token monitor · CoinGecko data</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="sourceBadge" class="badge demo" data-i18n="demoMode">Demo data</span>
+    <button id="langToggle" class="btn ghost">العربية</button>
+    <button id="refreshBtn" class="btn" data-i18n="refresh">Refresh</button>
+  </div>
+</header>
+
+<section class="panel key-panel">
+  <div>
+    <h2 data-i18n="keyTitle">CoinGecko API key</h2>
+    <p data-i18n="keyHelp">Paste your hackathon Analyst key to load live data. The key is stored only in this browser (localStorage) and is never sent anywhere except CoinGecko.</p>
+  </div>
+  <form id="keyForm" class="key-form">
+    <input id="keyInput" type="password" autocomplete="off" placeholder="CG-…" aria-label="CoinGecko API key">
+    <button class="btn" type="submit" data-i18n="connect">Connect</button>
+    <button class="btn ghost" type="button" id="clearKey" data-i18n="clear">Clear</button>
+  </form>
+  <p id="keyStatus" class="muted"></p>
+</section>
+
+<section class="stats" id="statsRow"></section>
+
+<section class="panel trending-panel">
+  <div class="table-head">
+    <h2 data-i18n="trending">Trending now</h2>
+    <span class="muted" data-i18n="trendingNote">CoinGecko trending search · Solana tokens in the table are marked 🔥</span>
+  </div>
+  <div id="trendingStrip" class="trending-strip"></div>
+</section>
+
+<section class="panel controls">
+  <label>
+    <span data-i18n="maxMcap">Max market cap (long-tail ceiling)</span>
+    <input id="maxMcap" type="range" min="1000000" max="500000000" step="1000000" value="50000000">
+    <strong id="maxMcapLabel">$50M</strong>
+  </label>
+  <label>
+    <span data-i18n="minVolume">Min 24h volume</span>
+    <input id="minVolume" type="range" min="0" max="5000000" step="10000" value="50000">
+    <strong id="minVolumeLabel">$50K</strong>
+  </label>
+  <label>
+    <span data-i18n="sortBy">Sort by</span>
+    <select id="sortBy">
+      <option value="safety" data-i18n="sortSafety">Safety score</option>
+      <option value="momentum" data-i18n="sortMomentum">Momentum</option>
+      <option value="volume" data-i18n="sortVolume">Volume</option>
+      <option value="mcap" data-i18n="sortMcap">Market cap</option>
+    </select>
+  </label>
+  <label class="search">
+    <span data-i18n="search">Search</span>
+    <input id="searchInput" type="search" placeholder="SOL, JUP, BONK…">
+  </label>
+  <label class="watch-toggle">
+    <input id="watchlistOnly" type="checkbox">
+    <span data-i18n="watchlistOnly">Watchlist only</span>
+  </label>
+</section>
+
+<main class="panel">
+  <div class="table-head">
+    <h2 data-i18n="tokens">Long-tail tokens</h2>
+    <span id="updatedAt" class="muted"></span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th data-i18n="colWatch">Watch</th>
+          <th data-i18n="colToken">Token</th>
+          <th data-i18n="colPrice">Price</th>
+          <th>1h</th><th>24h</th><th>7d</th>
+          <th data-i18n="colMcap">Market cap</th>
+          <th data-i18n="colVolume">24h volume</th>
+          <th data-i18n="colLiquidity">Vol/MCap</th>
+          <th data-i18n="colSafety">Safety</th>
+          <th data-i18n="colTrend">7d trend</th>
+        </tr>
+      </thead>
+      <tbody id="tokenRows"></tbody>
+    </table>
+  </div>
+  <p id="emptyState" class="muted hidden" data-i18n="empty">No tokens match the current filters.</p>
+</main>
+
+<aside id="drawer" class="drawer hidden" aria-live="polite">
+  <button id="drawerClose" class="btn ghost">✕</button>
+  <div id="drawerBody"></div>
+</aside>
+
+<footer>
+  <p data-i18n="disclaimer">Research tool only — safety scores are heuristics from market data (liquidity, dilution, volatility), not financial advice. Always verify contracts and liquidity before any decision.</p>
+  <p>Built for the Superteam × CoinGecko “Long Tail” hackathon · Data: CoinGecko</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
