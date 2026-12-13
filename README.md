@@ -6,7 +6,7 @@ Superteam × CoinGecko **Long Tail** hackathon (AI Agents / Analytics tracks).
 
 **Live demo:** https://nan-na.github.io/longtail-sentinel/ (runs on clearly-labelled demo
 data without a key; paste a CoinGecko Analyst key for live data)
-**Demo video:** VIDEO_URL_PLACEHOLDER (58s narrated walkthrough)
+**Demo video:** https://x.com/mo_ha_mma_d/status/2132177784478818695 (58s narrated walkthrough)
 **Repo:** https://github.com/nan-na/longtail-sentinel
 
 ## How the CoinGecko API is used
